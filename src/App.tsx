@@ -12,6 +12,7 @@ import {
   Factory,
   Menu,
   MapPin,
+  Mail,
   Phone,
   Settings2,
   ShieldCheck,
@@ -28,11 +29,15 @@ const socialLinks = {
   instagram: 'https://www.instagram.com/allianceroofingsolutions/',
 }
 
-const businessAddress = 'No. 7, KH. No. 143, Ground Floor, House No. 395 Street, Kanjhawala Industrial Area, Delhi, 110081'
-const businessPhone = '+91 99968 71086'
-const businessCallUrl = 'tel:+919996871086'
+const businessAddress = 'Plot No-395, Kh No. 143, Gali No-7, Kanjhawala Indl. Area, Kanjhawala, New Delhi- 110081'
+const businessPhonePrimary = '+91 9996871086'
+const businessPhoneSecondary = '+91 9034870423'
+const businessCallPrimaryUrl = 'tel:+919996871086'
+const businessCallSecondaryUrl = 'tel:+919034870423'
+const businessEmail = 'allianceroofing23@gmail.com'
+const businessEmailUrl = 'mailto:allianceroofing23@gmail.com'
 const googleMapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(businessAddress)}`
-const googleMapsEmbedUrl = `https://www.google.com/maps?q=${encodeURIComponent(businessAddress)}&output=embed`
+const googleMapsEmbedUrl = 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3498.822429691917!2d77.00834797529257!3d28.724852275614758!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390d0955fbe87183%3A0xd076548d7124a3fb!2sAlliance%20Roofing%20Solutions%20(%20Turbo%20Ventilator%20)!5e0!3m2!1sen!2sin!4v1796020443890!5m2!1sen!2sin'
 const whatsappQuoteUrl = `https://wa.me/919996871086?text=${encodeURIComponent('Hi Alliance Roofing Solutions, I would like to get a quote. Please contact me.')}`
 
 const navLinks = [
@@ -675,7 +680,9 @@ function Contact() {
           <span className="eyebrow eyebrow--light"><i aria-hidden="true" />Let’s talk</span>
           <h2>Looking for better<br /><em>ventilation solutions?</em></h2>
           <p>Connect with Alliance Roofing Solutions to discuss your roofing and ventilation requirements.</p>
-          <a className="contact-call" href={businessCallUrl}><Phone size={17} /><span><b>Call us</b>{businessPhone}</span></a>
+          <div className="contact-call"><Phone size={17} /><span><b>Call us</b><a href={businessCallPrimaryUrl}>{businessPhonePrimary}</a><a href={businessCallSecondaryUrl}>{businessPhoneSecondary}</a></span></div>
+          <a className="contact-call" href={businessEmailUrl}><Mail size={17} /><span><b>Email us</b>{businessEmail}</span></a>
+          <a className="contact-call contact-address" href={googleMapsUrl} target="_blank" rel="noopener noreferrer"><MapPin size={17} /><span><b>Visit us</b>{businessAddress}</span></a>
           <div className="contact-social">
             <span>Follow Alliance</span>
             <SocialLink network="facebook" label="Facebook" />
@@ -689,7 +696,7 @@ function Contact() {
             src={googleMapsEmbedUrl}
             title={`Google Maps location: ${businessAddress}`}
             loading="lazy"
-            referrerPolicy="no-referrer-when-downgrade"
+            referrerPolicy="strict-origin-when-cross-origin"
             allowFullScreen
           />
         </div>
@@ -705,7 +712,8 @@ export function Footer() {
         <div className="footer-brand">
           <BrandLogo footer />
           <p>Practical roofing and natural ventilation solutions for industrial and commercial spaces.</p>
-          <a className="footer-address footer-phone" href={businessCallUrl}><Phone size={16} /><span><b>Call us</b>{businessPhone}</span></a>
+          <div className="footer-address footer-phone"><Phone size={16} /><span><b>Call us</b><a href={businessCallPrimaryUrl}>{businessPhonePrimary}</a><a href={businessCallSecondaryUrl}>{businessPhoneSecondary}</a></span></div>
+          <a className="footer-address" href={businessEmailUrl}><Mail size={16} /><span><b>Email us</b>{businessEmail}</span></a>
           <a className="footer-address" href={googleMapsUrl} target="_blank" rel="noopener noreferrer"><MapPin size={16} /><span><b>Visit us</b>{businessAddress}</span></a>
           <div className="footer-socials"><SocialLink network="facebook" label="Facebook" /><SocialLink network="instagram" label="Instagram" /></div>
         </div>

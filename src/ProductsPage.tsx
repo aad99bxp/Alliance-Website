@@ -2,8 +2,10 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { ArrowRight, ArrowUpRight, ChevronLeft, ChevronRight, MessageCircle, Phone, Wind, X } from 'lucide-react'
 import { Footer, Header, MobileQuoteBar } from './App'
 
-const phoneNumber = '+91 99968 71086'
-const callLink = 'tel:+919996871086'
+const phoneNumbers = [
+  { label: '+91 9996871086', link: 'tel:+919996871086' },
+  { label: '+91 9034870423', link: 'tel:+919034870423' },
+]
 
 const products = [
   '22" Non Magnetic PPSS',
@@ -101,9 +103,13 @@ function ProductCard({
           <a className="catalogue-card__enquire" href={whatsappLinkFor(title)} target="_blank" rel="noopener noreferrer" aria-label={`Enquire about ${title} on WhatsApp`}>
             WhatsApp <MessageCircle size={15} />
           </a>
-          <a className="catalogue-card__call" href={callLink} aria-label={`Call Alliance Roofing Solutions at ${phoneNumber}`}>
-            <Phone size={14} /> {phoneNumber}
-          </a>
+          <div className="catalogue-card__calls">
+            {phoneNumbers.map((phone) => (
+              <a key={phone.link} className="catalogue-card__call" href={phone.link} aria-label={`Call Alliance Roofing Solutions at ${phone.label}`}>
+                <Phone size={14} /> {phone.label}
+              </a>
+            ))}
+          </div>
         </div>
       </div>
     </article>
@@ -162,7 +168,9 @@ function ProductDialog({
             <a className="button product-dialog__enquire" href={whatsappLinkFor(product.title)} target="_blank" rel="noopener noreferrer">
               Enquire on WhatsApp <MessageCircle size={17} />
             </a>
-            <a className="product-dialog__call" href={callLink}><Phone size={16} /> Call {phoneNumber}</a>
+            {phoneNumbers.map((phone) => (
+              <a key={phone.link} className="product-dialog__call" href={phone.link}><Phone size={16} /> Call {phone.label}</a>
+            ))}
           </div>
         </div>
       </section>
@@ -203,7 +211,9 @@ function ProductsCTA() {
         <div><span className="eyebrow eyebrow--light"><i aria-hidden="true" />Have a requirement?</span><h2>Let’s talk about<br /><em>your building.</em></h2></div>
         <div className="products-page-cta__actions">
           <a className="button button--light" href={whatsappLinkFor('a roofing solution')} target="_blank" rel="noopener noreferrer">Send an enquiry <ArrowRight size={17} /></a>
-          <a className="products-page-cta__call" href={callLink}><Phone size={16} /> Call {phoneNumber}</a>
+          {phoneNumbers.map((phone) => (
+            <a key={phone.link} className="products-page-cta__call" href={phone.link}><Phone size={16} /> Call {phone.label}</a>
+          ))}
         </div>
       </div>
     </section>

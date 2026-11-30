@@ -287,11 +287,14 @@ img { display: block; max-width: 100%; }
 .contact-copy h2 { margin: 22px 0 17px; color: #fff; font-size: clamp(38px, 4.6vw, 56px); font-weight: 740; letter-spacing: -.06em; line-height: 1.02; }
 .contact-copy h2 em { color: #f3424c; font-style: normal; }
 .contact-copy > p { max-width: 400px; margin: 0; color: #b2bdcb; font-size: 13px; line-height: 1.8; }
-.contact-call { display: inline-flex; align-items: center; gap: 11px; margin-top: 23px; color: #fff; transition: color .2s ease; }
+.contact-call { display: flex; width: fit-content; max-width: 100%; align-items: center; gap: 11px; margin-top: 16px; color: #fff; transition: color .2s ease; }
 .contact-call:hover { color: #ff5860; }
 .contact-call > svg { color: #f3525b; }
-.contact-call > span { display: grid; gap: 4px; font-size: 13px; font-weight: 720; }
+.contact-call > span { display: grid; min-width: 0; gap: 4px; font-size: 13px; font-weight: 720; overflow-wrap: anywhere; }
 .contact-call b { color: #c1c8d1; font-size: 9px; letter-spacing: .1em; text-transform: uppercase; }
+.contact-call > span a { color: inherit; }
+.contact-address { max-width: 440px; align-items: flex-start; }
+.contact-address > svg { margin-top: 2px; }
 .contact-social { display: flex; align-items: center; gap: 10px; margin-top: 29px; }
 .contact-social > span { margin-right: 5px; color: #c1c8d1; font-size: 10px; font-weight: 710; letter-spacing: .07em; }
 .social-link { width: 35px; height: 35px; display: inline-grid; place-items: center; color: #fff; border: 1px solid rgb(255 255 255 / 24%); transition: background .2s ease, border-color .2s ease, transform .2s ease; }

@@ -40,6 +40,7 @@
 .catalogue-card__enquire:hover { gap: 11px; }
 .catalogue-card__call, .product-dialog__call { display: inline-flex; align-items: center; gap: 6px; color: var(--navy); font-size: 10px; font-weight: 740; }
 .catalogue-card__call:hover, .product-dialog__call:hover { color: var(--red); }
+.catalogue-card__calls { display: flex; flex-wrap: wrap; gap: 8px 14px; }
 .product-dialog-backdrop { position: fixed; z-index: 1000; inset: 0; display: grid; place-items: center; padding: 24px; background: rgb(8 17 29 / 72%); backdrop-filter: blur(4px); animation: product-dialog-fade .18s ease-out; }
 .product-dialog { position: relative; display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(300px, .95fr); width: min(900px, 100%); max-height: min(650px, calc(100dvh - 48px)); overflow: auto; background: #fff; box-shadow: 0 25px 90px rgb(0 0 0 / 30%); animation: product-dialog-rise .22s ease-out; }
 .product-dialog__close { position: absolute; z-index: 2; top: 13px; right: 13px; display: grid; width: 38px; height: 38px; place-items: center; border: 0; border-radius: 50%; color: var(--navy); background: #fff; box-shadow: 0 3px 14px rgb(16 29 50 / 16%); cursor: pointer; }
